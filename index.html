@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Claude Switcher</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>Claude Switcher</h1>
+          <p class="subtitle">Point Claude Code, the VS Code extension and Claude Desktop at your own endpoint, or back to Anthropic.</p>
+        </div>
+        <span id="overall" class="badge" aria-live="polite">…</span>
+      </header>
+
+      <section class="actions" aria-label="Switch">
+        <button id="btn-custom" class="primary big" type="button" disabled>Use custom endpoint</button>
+        <button id="btn-restore" class="secondary big" type="button">Restore Anthropic default</button>
+      </section>
+      <p id="custom-hint" class="hint" hidden>Save an endpoint URL and API key below to enable switching.</p>
+
+      <section id="result" class="card result" hidden aria-live="polite">
+        <div class="card-head">
+          <h2 id="result-title">Result</h2>
+          <button id="result-close" class="link" type="button" aria-label="Dismiss result">Dismiss</button>
+        </div>
+        <ul id="result-list" class="outcomes"></ul>
+        <div id="restart-prompt" class="restart" hidden>
+          <p><strong>Restart Claude Desktop now?</strong> Desktop picks up the change only after a restart, and while running it may overwrite it.</p>
+          <div class="row">
+            <button id="btn-restart" class="primary" type="button">Restart Claude Desktop</button>
+            <button id="btn-restart-later" class="secondary" type="button">Not now</button>
+          </div>
+        </div>
+        <div id="followups-wrap" hidden>
+          <h3>To finish</h3>
+          <ul id="followups" class="followups"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Clients</h2>
+          <button id="btn-refresh" class="link" type="button">Refresh</button>
+        </div>
+        <ul id="targets" class="targets"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Custom endpoint</h2></div>
+        <form id="profile-form" autocomplete="off">
+          <label for="base-url">Base URL</label>
+          <input id="base-url" type="url" placeholder="http://localhost:4000" required spellcheck="false" autocomplete="off" />
+
+          <label for="api-key">API key or token</label>
+          <div class="row key-row">
+            <input id="api-key" type="password" spellcheck="false" autocomplete="new-password" />
+            <button id="btn-reveal" class="secondary small" type="button" aria-pressed="false">Show</button>
+          </div>
+
+          <label for="auth-scheme">Auth header</label>
+          <select id="auth-scheme">
+            <option value="bearer">Authorization: Bearer (default)</option>
+            <option value="x-api-key">x-api-key</option>
+          </select>
+
+          <details id="models">
+            <summary>Model mappings (optional)</summary>
+            <p class="hint">Claude Code: model names your gateway exposes for each Claude tier.</p>
+            <div class="grid2">
+              <label>Opus <input id="m-opus" spellcheck="false" /></label>
+              <label>Sonnet <input id="m-sonnet" spellcheck="false" /></label>
+              <label>Haiku <input id="m-haiku" spellcheck="false" /></label>
+              <label>Default model <input id="m-default" spellcheck="false" /></label>
+            </div>
+            <p class="hint">Claude Desktop: models shown in its picker. Leave empty to let Desktop ask the gateway.</p>
+            <div id="desktop-models"></div>
+            <button id="btn-add-model" class="link" type="button">+ Add Desktop model</button>
+          </details>
+
+          <div class="row form-actions">
+            <button id="btn-save" class="primary" type="submit">Save</button>
+            <button id="btn-test" class="secondary" type="button">Test connection</button>
+          </div>
+          <p id="profile-msg" class="msg" role="status"></p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <label class="check"><input id="autostart" type="checkbox" /> Start with Windows</label>
+        <button id="btn-backups" class="link" type="button">Open backup folder</button>
+        <p class="hint">Claude clients read the API key from their own config files, so it is stored there in plain text. The switcher keeps its copy in Windows Credential Manager.</p>
+      </footer>
+    </main>
+  </body>
+</html>
